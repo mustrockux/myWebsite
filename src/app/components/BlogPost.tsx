@@ -1,9 +1,32 @@
+import { type ComponentType, Fragment } from 'react';
 import { motion } from 'motion/react';
 import { marked } from 'marked';
 import { IDEAS_LABEL, IDEAS_PATH } from '../../seo/config';
 import type { BlogPostMeta } from '../../data/blogPosts';
 import { IdeasTag } from './IdeasTag';
 import { PortfolioBackLink } from './PortfolioBackLink';
+import { ToAgentifyCases, ToAgentifyGate, ToAgentifyRule } from './ToAgentifyFigures';
+
+const FIGURES: Record<string, ComponentType> = {
+  gate: ToAgentifyGate,
+  cases: ToAgentifyCases,
+  rule: ToAgentifyRule,
+};
+
+function ArticleBody({ markdown }: { markdown: string }) {
+  const parts = markdown.split(/^:::(\w+)[ \t]*$/m);
+
+  return parts.map((part, index) => {
+    if (index % 2 === 1) {
+      const Figure = FIGURES[part];
+      return Figure ? <Figure key={index} /> : <Fragment key={index}>{`:::${part}`}</Fragment>;
+    }
+
+    const html = marked.parse(part) as string;
+    if (!html.trim()) return null;
+    return <div key={index} dangerouslySetInnerHTML={{ __html: html }} />;
+  });
+}
 
 // Import all blog markdown files — add a new line here for each post
 const markdownFiles = import.meta.glob('/src/content/blog/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
@@ -18,8 +41,6 @@ export function BlogPost({ post }: BlogPostProps) {
   // Strip frontmatter and References section (rendered separately in metadata / below)
   const withoutFrontmatter = raw.replace(/^---[\s\S]*?---\n/, '');
   const [bodyRaw, referencesRaw] = withoutFrontmatter.split(/^## References$/m);
-
-  const bodyHtml = marked.parse(bodyRaw ?? '') as string;
 
   // Parse reference links from the markdown references section
   const refLinks: { label: string; url: string }[] = [];
@@ -82,8 +103,9 @@ export function BlogPost({ post }: BlogPostProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5 }}
           className="blog-content"
-          dangerouslySetInnerHTML={{ __html: bodyHtml }}
-        />
+        >
+          <ArticleBody markdown={bodyRaw ?? ''} />
+        </motion.div>
 
         {/* References */}
         {refLinks.length > 0 && (
