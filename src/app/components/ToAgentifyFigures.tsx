@@ -1,30 +1,30 @@
 const GATE_STEPS = [
-  { kicker: 'Repeatable', body: 'Known steps, in an order experts agree on.' },
-  { kicker: 'Scale', body: 'The same input takes the same path, many times a day.' },
-  { kicker: 'Measurable', body: 'A test, sandbox, or eval can tell if it worked.' },
-  { kicker: 'Agent', body: 'It prepares the work. A person still decides.' },
+  { kicker: 'Real choice', body: 'The next step depends on what the agent finds.' },
+  { kicker: 'Worth it', body: 'The handoff saves enough work, checking included.' },
+  { kicker: 'Checkable', body: 'Someone can check the result before it matters.' },
+  { kicker: 'Handoff', body: 'The agent prepares the work. A person decides.' },
 ] as const;
 
 const CASES = [
   {
-    status: '01 · Passes',
-    title: 'Triage failed changes',
-    body: "The agent checks the diff, recent merges, and the test's flake history, then proposes a likely cause with the evidence attached.",
-    role: 'Person decides',
+    status: '01 · Agent investigates',
+    title: 'Triage the failed change',
+    body: 'It reads the log, chooses what to check next, and puts the matching lines beside its suggested cause.',
+    role: 'Engineer checks',
     hold: false,
   },
   {
-    status: '02 · Passes',
+    status: '02 · Agent drafts',
     title: 'Draft the fix',
-    body: 'For known failure types, the agent drafts a patch and verifies it in a sandbox before anyone sees it.',
-    role: 'Person approves',
+    body: 'For a recurring failure, it drafts a patch and shows the failing test before and after in a sandbox.',
+    role: 'Engineer reviews',
     hold: false,
   },
   {
-    status: '03 · Not yet',
-    title: 'Auto-merge in production',
-    body: "Mistakes here reach customers and are hard to undo. The result can't be safely checked before the agent acts.",
-    role: 'Revisit later',
+    status: '03 · Rule, not agent',
+    title: 'Merge the change',
+    body: 'The repository enforces the reviews and checks, then auto-merges. Release is a separate decision.',
+    role: 'Engineer releases',
     hold: true,
   },
 ] as const;
@@ -48,9 +48,9 @@ export function ToAgentifyGate() {
             </li>
           ))}
         </ol>
-        <p className="agentify-note">A no at any step stops the line. That work stays with people.</p>
+        <p className="agentify-note">A no at any step stops the handoff. Use a rule, or keep it with people.</p>
       </div>
-      <figcaption>Four questions, in order. Only the last one adds an agent.</figcaption>
+      <figcaption>Three questions, then the handoff.</figcaption>
     </figure>
   );
 }
@@ -68,7 +68,7 @@ export function ToAgentifyCases() {
           </li>
         ))}
       </ol>
-      <figcaption>The same change, three steps. Two pass. One stays with people.</figcaption>
+      <figcaption>One change, three steps. Two go to the agent. One stays a rule.</figcaption>
     </figure>
   );
 }
@@ -78,7 +78,7 @@ export function ToAgentifyRule() {
     <blockquote className="agentify-rule">
       <p className="agentify-rule-label">To agentify or not</p>
       <p className="agentify-rule-line">
-        Agentify a step only if it saves real work, repeats often, and its result can be checked.
+        Hand over a step when there’s a real choice to make, it saves enough work, and someone can check the result.
       </p>
     </blockquote>
   );
