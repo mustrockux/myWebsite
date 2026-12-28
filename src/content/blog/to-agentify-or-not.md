@@ -53,34 +53,7 @@ Start with the agent preparing the work and a person deciding. Widen its role on
 - Evidence comes with every suggestion.
 - Re-check the criteria as the agent earns trust.
 
-<figure class="blog-figure">
-  <div class="agentify-board">
-    <ol class="agentify-steps">
-      <li>
-        <span class="agentify-num">01</span>
-        <p class="agentify-kicker">Repeatable</p>
-        <p>Known steps, in an order experts agree on.</p>
-      </li>
-      <li>
-        <span class="agentify-num">02</span>
-        <p class="agentify-kicker">Scale</p>
-        <p>The same input takes the same path, many times a day.</p>
-      </li>
-      <li>
-        <span class="agentify-num">03</span>
-        <p class="agentify-kicker">Measurable</p>
-        <p>A test, sandbox, or eval can tell if it worked.</p>
-      </li>
-      <li>
-        <span class="agentify-num agentify-num--pass">04</span>
-        <p class="agentify-kicker">Agent</p>
-        <p>It prepares the work. A person still decides.</p>
-      </li>
-    </ol>
-    <p class="agentify-note">A no at any step stops the line. That work stays with people.</p>
-  </div>
-  <figcaption>Four questions, in order. Only the last one adds an agent.</figcaption>
-</figure>
+:::gate
 
 And around again. The four questions are a loop, not a launch checklist. As the agent earns trust, walk the same steps again.
 
@@ -88,36 +61,11 @@ And around again. The four questions are a loop, not a launch checklist. As the 
 
 I walked each step of a code change's journey, from a failed build toward production, through the same questions.
 
-<figure class="blog-figure">
-  <ol class="agentify-cases">
-    <li>
-      <p class="agentify-kicker">01 · Passes</p>
-      <h3 class="agentify-name">Triage failed changes</h3>
-      <p>The agent checks the diff, recent merges, and the test's flake history, then proposes a likely cause with the evidence attached.</p>
-      <p class="agentify-kicker">Person decides</p>
-    </li>
-    <li>
-      <p class="agentify-kicker">02 · Passes</p>
-      <h3 class="agentify-name">Draft the fix</h3>
-      <p>For known failure types, the agent drafts a patch and verifies it in a sandbox before anyone sees it.</p>
-      <p class="agentify-kicker">Person approves</p>
-    </li>
-    <li class="agentify-hold">
-      <p class="agentify-kicker">03 · Not yet</p>
-      <h3 class="agentify-name">Auto-merge in production</h3>
-      <p>Mistakes here reach customers and are hard to undo. The result can't be safely checked before the agent acts.</p>
-      <p class="agentify-kicker">Revisit later</p>
-    </li>
-  </ol>
-  <figcaption>The same change, three steps. Two pass. One stays with people.</figcaption>
-</figure>
+:::cases
 
 Triage qualifies because it is many steps, many times a day, and the cause can be checked against what the engineer finds. Drafting a fix qualifies because failure patterns repeat, and a sandbox run checks the result before a person does. Auto-merge does not qualify yet. Revisit it once triage and drafts pass the evaluation gate.
 
-<div class="agentify-rule">
-  <p class="agentify-rule-label">To agentify or not</p>
-  <p class="agentify-rule-line">Agentify a step only if it saves real work, repeats often, and its result can be checked.</p>
-</div>
+:::rule
 
 ## Where I use it
 
