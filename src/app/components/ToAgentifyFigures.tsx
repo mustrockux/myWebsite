@@ -48,7 +48,7 @@ export function ToAgentifyGate() {
             </li>
           ))}
         </ol>
-        <p className="agentify-note">A no at any step stops the handoff. Use a rule, or keep it with people.</p>
+        <p className="agentify-note">A “no” at any step stops the handoff. Use a rule, or keep it with people.</p>
       </div>
       <figcaption>Three questions, then the handoff.</figcaption>
     </figure>
