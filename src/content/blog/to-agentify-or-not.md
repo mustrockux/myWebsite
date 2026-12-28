@@ -1,17 +1,19 @@
 ---
 id: to-agentify-or-not
-title: To agentify or Not
-subtitle: Agentify a step only if it saves real work, repeats often, and its result can be checked.
+title: To Agentify or Not
+subtitle: Criteria for using agents instead of screens
 date: September 2026
 readTime: 4 min read
 tags: AI, Product Design, Workflows
 ---
 
-**Not every step should be handed to an agent.**
+The temptation to agentify a workflow because it's slow, or because an agent demo looks shiny and cool, is very high. In 2026, I saw more and more of that across SaaS. When my company started pushing for more agentic workflows in our application, I started asking specific questions to help me understand what the tradeoffs might be.
 
-The tempting move is to agentify a workflow because it is slow, or because an agent demo looks like progress. I started asking a narrower question. Which step, if any, is actually ready?
+- Which steps can be agentic?
+- How does it benefit the business?
+- How will it benefit the user?
 
-A step is ready when three things are true. People already follow the same steps. The work happens often enough that handing it off saves real time. And someone, or something, can tell whether the result is right before it matters. Only a step that passes all three gets the agent.
+Working with AI tools and defining agentic workflows this past year has taught me to look for three things before I hand a step over to an agent.
 
 ## Is it a set of known steps?
 

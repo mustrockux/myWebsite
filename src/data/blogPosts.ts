@@ -18,8 +18,8 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     id: 'to-agentify-or-not',
-    title: 'To agentify or Not',
-    subtitle: 'Agentify a step only if it saves real work, repeats often, and its result can be checked.',
+    title: 'To Agentify or Not',
+    subtitle: 'Criteria for using agents instead of screens',
     date: 'September 2026',
     readTime: '4 min read',
     tags: ['AI', 'Product Design', 'Workflows'],
