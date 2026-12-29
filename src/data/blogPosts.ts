@@ -21,7 +21,7 @@ export const blogPosts: BlogPostMeta[] = [
     title: 'To Agentify or Not',
     subtitle: 'Criteria for using agents instead of screens',
     date: 'September 2026',
-    readTime: '4 min read',
+    readTime: '5 min read',
     tags: ['AI', 'Product Design', 'Workflows'],
   },
   {
